@@ -1379,6 +1379,18 @@
             background: rgba(255,255,255,0.08);
             color: var(--white); font-size: 1rem; cursor: pointer;
         }
+        /* ─── AWS COMMUNITY DAY ─── */
+        #aws { padding: 8rem 0; }
+        #aws .droid-intro { grid-template-columns: 1fr; margin-bottom: 2.5rem; }
+        #aws .droid-intro-text { max-width: 760px; }
+        .modal-gallery { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+        .modal-gallery img {
+            flex: 1; min-width: 0; height: 90px; object-fit: cover;
+            border-radius: var(--radius-sm); border: 1px solid var(--border);
+            cursor: pointer; transition: var(--transition);
+        }
+        .modal-gallery img:hover { border-color: var(--accent); }
+        @media (max-width: 700px) { #aws { padding: 5rem 0; } }
         @media (max-width: 1100px) {
             .droid-intro { grid-template-columns: 1fr; }
             .droid-award { min-height: 360px; }
@@ -1402,6 +1414,7 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="#work">Work</a></li>
                 <li><a href="#droidcon">Droidcon</a></li>
+                <li><a href="#aws">AWS</a></li>
                 <li><a href="#testimonials">Testimonials</a></li>
                 <li><a href="#contact" class="nav-cta btn">Hire Me</a></li>
             </ul>
@@ -1695,6 +1708,18 @@
                 </div>
             </div>
 
+            <div class="portfolio-item reveal reveal-delay-3" data-project="rankco">
+                <div class="portfolio-thumb">
+                    <img src="R2.PNG" alt="Rankco Game">
+                    <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Rankco Game</h3>
+                    <p>A game developed under Sycoard Games.</p>
+                    <div class="portfolio-tags"><span class="tag">Game</span><span class="tag">Sycoard Games</span></div>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
@@ -1707,6 +1732,7 @@
         <div class="modal-body">
             <h3 id="modalTitle"></h3>
             <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-gallery" id="modalGallery" style="display:none;"></div>
             <div class="portfolio-tags" id="modalTags" style="margin-bottom:1.5rem;"></div>
             <div class="modal-links" id="modalLinks"></div>
         </div>
@@ -1757,6 +1783,44 @@
             </div>
             <div class="droid-photo reveal reveal-delay-3" style="grid-column: span 2;">
                 <img src="droid4.jpg" alt="Droidcon Uganda attendees" data-lightbox loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AWS STUDENT COMMUNITY DAY -->
+<section id="aws">
+    <div class="container">
+        <div class="section-title reveal">
+            <div class="section-label">Community</div>
+            <h2>AWS Student Community Day Kampala</h2>
+            <p>8 November 2026 · Kampala, Uganda</p>
+        </div>
+
+        <div class="droid-intro">
+            <div class="droid-intro-text reveal">
+                <p>I attended <strong>AWS Student Community Day Kampala</strong>, where we had the chance to talk directly with software engineers about <strong>AWS services</strong>, <strong>cloud computing</strong> and how they are used in real projects.</p>
+                <p>It was a valuable opportunity to learn from people working in the field and to deepen the cloud knowledge that supports my web and AI work.</p>
+                <div class="droid-tags">
+                    <span class="tag"><i class="fab fa-aws"></i> AWS</span>
+                    <span class="tag"><i class="fas fa-cloud"></i> Cloud Computing</span>
+                    <span class="tag"><i class="fas fa-users"></i> Student Community</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="droid-gallery">
+            <div class="droid-photo reveal">
+                <img src="aws1.jpg" alt="AWS Student Community Day Kampala" data-lightbox loading="lazy">
+            </div>
+            <div class="droid-photo reveal reveal-delay-1">
+                <img src="aws2.jpg" alt="AWS Student Community Day Kampala session" data-lightbox loading="lazy">
+            </div>
+            <div class="droid-photo reveal reveal-delay-2">
+                <img src="aws3.jpg" alt="Talking with software engineers at AWS Student Community Day" data-lightbox loading="lazy">
+            </div>
+            <div class="droid-photo reveal reveal-delay-3">
+                <img src="aws4.jpg" alt="AWS Student Community Day attendees" data-lightbox loading="lazy">
             </div>
         </div>
     </div>
@@ -1960,6 +2024,7 @@ const projects = {
     'karugutu': { title: 'Karugutu Town Council', img: 'karugutu.jpg', desc: 'A modern, responsive civic website for Karugutu Town Council, showcasing public services and community information. Built with HTML, CSS, and JavaScript.', tags: ['HTML','CSS','JavaScript'], live: 'https://karugututowncouncil.github.io/karugutu', code: 'https://karugututowncouncil.github.io/karugutu' },
     'nuha':     { title: 'NUHA Website', img: 'NUHA.PNG', desc: 'A clean, minimalist static website for Ndongo United Herbalists Association. Semantic HTML, accessible structure, and optimized assets.', tags: ['HTML','CSS','JavaScript'], live: 'https://ndongounitedherbalists.org', code: 'https://github.com/dariusmumbere/nuha' },
     'inventory':{ title: 'Offline Inventory System', img: 'inventory system.PNG', desc: 'An offline-first inventory system that manages stock, sales, profits, and reports — designed for use in low connectivity environments.', tags: ['HTML','JavaScript','IndexedDB'], live: 'https://dariusmumbere.github.io/inventoryy', code: 'https://github.com/dariusmumbere/inventoryy' },
+    'rankco':   { title: 'Rankco Game', img: 'R2.PNG', imgs: ['R2.PNG','R3.PNG','R4.PNG'], desc: 'Rankco is a game I developed under Sycoard Games. It is live and playable in the browser.', tags: ['Game','Sycoard Games'], live: 'https://rankco-sandy.vercel.app/', code: '' },
     'savings':  { title: 'Credit & Savings System', img: 'savings.PNG', desc: 'A custom web app for tracking savings, loans, and repayments for small community groups.', tags: ['HTML','CSS','JavaScript'], live: 'https://dariusmumbere.github.io/systems', code: 'https://github.com/dariusmumbere/systems' },
 };
 
@@ -1984,9 +2049,18 @@ document.getElementById('portfolioGrid').addEventListener('click', e => {
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
     modalTags.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    const gallery = document.getElementById('modalGallery');
+    if (p.imgs && p.imgs.length > 1) {
+        gallery.innerHTML = p.imgs.map(src => `<img src="${src}" alt="${p.title} screenshot">`).join('');
+        gallery.style.display = 'flex';
+        gallery.querySelectorAll('img').forEach(g => g.addEventListener('click', () => { modalImg.src = g.getAttribute('src'); }));
+    } else {
+        gallery.innerHTML = '';
+        gallery.style.display = 'none';
+    }
     modalLinks.innerHTML = `
-        <a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-        <a href="${p.code}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-github"></i> View Code</a>
+        <a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> ${p.code ? 'Live Demo' : 'Play Now'}</a>
+        ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-github"></i> View Code</a>` : ''}
     `;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
