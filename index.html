@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darius Mumbere | AI & Web Developer</title>
-    <meta name="description" content="Professional portfolio of Darius Mumbere - AI & Web Developer based in Kampala, Uganda.">
+    <title>Darius Mumbere | Full-Stack Software Engineer (React, Python, FastAPI)</title>
+    <meta name="description" content="Darius Mumbere is a full-stack software engineer in Kampala, Uganda, building scalable web applications with React, Python, FastAPI and PostgreSQL. Available for projects.">
     <meta name="author" content="Darius Mumbere">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 
@@ -1399,6 +1399,49 @@
             #droidcon { padding: 5rem 0; }
             .droid-gallery { grid-template-columns: repeat(2, 1fr); }
         }
+
+        /* ─── PORTFOLIO REVISION ─── */
+        .hero-text h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+        .hero-text .hero-lead { max-width: 560px; margin-bottom: 1.25rem; }
+        .hero-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.25rem; }
+        .hero-chips .tag { font-size: 0.8rem; padding: 0.3rem 0.85rem; }
+
+        .tech-grid { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+        .tech-row { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: baseline;
+            padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
+        .tech-row:last-child { border-bottom: 0; }
+        .tech-cat { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+        .tech-list { font-size: 0.92rem; color: var(--white); font-weight: 500; }
+
+        .services-grid.three { grid-template-columns: repeat(3, 1fr); }
+        .service-card ul { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .service-card li { font-size: 0.85rem; color: var(--text-muted); padding-left: 1.1rem; position: relative; }
+        .service-card li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+        .service-card:hover li { color: var(--white); }
+
+        .work-more { text-align: center; margin: 3rem 0 1.5rem; }
+        .work-more h3 { font-size: 1.2rem; color: var(--text-muted); font-weight: 600; }
+
+        .case-study { display: none; margin-bottom: 1.5rem; border-top: 1px solid var(--border); }
+        .case-study.show { display: block; }
+        .case-row { padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+        .case-row h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.3rem; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+        .case-row p { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+
+        .testimonial-project { display: inline-block; margin-bottom: 1rem; font-size: 0.72rem; font-weight: 600; color: var(--accent-green);
+            background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.25); padding: 0.2rem 0.65rem; border-radius: 50px; }
+
+        .why-section { padding: 8rem 0; background: var(--bg-2); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; }
+
+        .contact-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0.5rem; }
+        .btn-whatsapp { background: #25d366; color: #06310f; }
+        .btn-whatsapp:hover { background: #3be07b; transform: translateY(-2px); }
+        .availability { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--accent-green); margin-top: 1.25rem; }
+        .availability .dot { width: 7px; height: 7px; background: var(--accent-green); border-radius: 50%; animation: pulse-dot 2s infinite; }
+
+        @media (max-width: 1100px) { .services-grid.three { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .tech-row { grid-template-columns: 1fr; gap: 0.2rem; } }
     </style>
 </head>
 <body>
@@ -1435,13 +1478,15 @@
                     Available for projects
                 </div>
                 <h1>
-                    Building the web<br>
-                    <span class="line-accent" id="typing-target"></span>
+                    I Build Scalable Web Applications That <span class="line-accent">Solve Real Business Problems.</span>
                 </h1>
-                <p>I'm Darius Mumbere — an AI & Web Developer based in Kampala, Uganda. I build intelligent, scalable digital products that combine technical precision with thoughtful design.</p>
+                <p class="hero-lead">I'm Darius Mumbere, a Full-Stack Software Engineer specializing in React, Python, FastAPI and PostgreSQL. I turn business ideas into reliable digital products, from MVPs to complete web platforms.</p>
+                <div class="hero-chips">
+                    <span class="tag">React</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+                </div>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
-                    <a href="#work" class="btn btn-ghost"><i class="fas fa-eye"></i> View Work</a>
+                    <a href="#work" class="btn btn-ghost"><i class="fas fa-eye"></i> View My Projects →</a>
                 </div>
                 <div class="hero-social">
                     <span class="hero-social-label">Find me on</span>
@@ -1483,21 +1528,15 @@
             <div class="about-text reveal reveal-delay-2">
                 <div class="section-label">About Me</div>
                 <h2>A developer who cares about the details</h2>
-                <p>I'm Darius Mumbere — a passionate AI and web developer specializing in creating intelligent web solutions that combine cutting-edge technology with elegant design.</p>
+                <p>I'm Darius Mumbere, a full-stack software engineer in Kampala, Uganda. I build web platforms, APIs and AI-powered features for organizations and founders.</p>
                 <p>With expertise in both front-end and back-end development, I build responsive, scalable applications that deliver exceptional user experiences. I believe great software is equal parts engineering and empathy.</p>
-                <div class="skills-list">
-                    <div class="skill-row">
-                        <div class="skill-meta"><span>Web Development</span><span>95%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
-                    </div>
-                    <div class="skill-row">
-                        <div class="skill-meta"><span>AI Integration</span><span>90%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
-                    </div>
-                    <div class="skill-row">
-                        <div class="skill-meta"><span>Mobile Development</span><span>85%</span></div>
-                        <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
-                    </div>
+                <div class="tech-grid">
+                    <div class="tech-row"><div class="tech-cat">Frontend</div><div class="tech-list">React, JavaScript, HTML, CSS</div></div>
+                    <div class="tech-row"><div class="tech-cat">Backend</div><div class="tech-list">Python, FastAPI</div></div>
+                    <div class="tech-row"><div class="tech-cat">Database</div><div class="tech-list">PostgreSQL, IndexedDB</div></div>
+                    <div class="tech-row"><div class="tech-cat">Storage</div><div class="tech-list">Backblaze B2</div></div>
+                    <div class="tech-row"><div class="tech-cat">AI</div><div class="tech-list">Groq API integration</div></div>
+                    <div class="tech-row"><div class="tech-cat">Deployment</div><div class="tech-list">Vercel, GitHub Pages, GitHub</div></div>
                 </div>
                 <div style="margin-top:2.5rem;">
                     <a href="https://dariusmumbere.github.io/assistant/" class="btn btn-ghost" target="_blank">
@@ -1515,38 +1554,26 @@
         <div class="section-title centered reveal">
             <div class="section-label">What I Do</div>
             <h2>Services I Offer</h2>
-            <p>Comprehensive digital solutions tailored to your goals and audience.</p>
+            <p>Three focused services, so you know exactly what to hire me for.</p>
         </div>
-        <div class="services-grid">
+        <div class="services-grid three">
             <div class="service-card reveal reveal-delay-1">
-                <div class="service-icon"><i class="fas fa-code"></i></div>
-                <h3>Web Development</h3>
-                <p>Custom websites built with modern technologies like React, Vue, and Node.js — optimized for performance, security, and great UX across all devices.</p>
+                <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Full-Stack Web Application Development</h3>
+                <p>End-to-end builds from idea to deployed product.</p>
+                <ul><li>SaaS products and MVPs</li><li>Dashboards</li><li>Business platforms</li></ul>
             </div>
             <div class="service-card reveal reveal-delay-2">
-                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Mobile Development</h3>
-                <p>Native and cross-platform apps for iOS and Android using React Native and Flutter, delivering seamless mobile experiences.</p>
+                <div class="service-icon"><i class="fas fa-server"></i></div>
+                <h3>Backend &amp; API Development</h3>
+                <p>Secure, well-structured backends your frontend and partners can rely on.</p>
+                <ul><li>Python and FastAPI</li><li>Authentication and role-based access</li><li>PostgreSQL database design</li></ul>
             </div>
             <div class="service-card reveal reveal-delay-3">
                 <div class="service-icon"><i class="fas fa-robot"></i></div>
-                <h3>AI Solutions</h3>
-                <p>Intelligent applications powered by machine learning to automate tasks, enhance decisions, and deliver personalized user experiences.</p>
-            </div>
-            <div class="service-card reveal reveal-delay-4">
-                <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
-                <h3>E-commerce</h3>
-                <p>Complete online store solutions with secure payments, inventory management, and marketing tools to grow your business online.</p>
-            </div>
-            <div class="service-card reveal reveal-delay-5">
-                <div class="service-icon"><i class="fas fa-search"></i></div>
-                <h3>SEO Optimization</h3>
-                <p>Improve visibility and search rankings through technical SEO, content strategy, and performance optimization that drives organic traffic.</p>
-            </div>
-            <div class="service-card reveal reveal-delay-6">
-                <div class="service-icon"><i class="fas fa-server"></i></div>
-                <h3>Cloud Solutions</h3>
-                <p>Scalable cloud infrastructure and serverless architectures on AWS, Google Cloud, and Azure for reliability at any scale.</p>
+                <h3>AI Integration &amp; Business Automation</h3>
+                <p>Practical AI features added to real workflows.</p>
+                <ul><li>AI-powered reporting</li><li>Workflow automation</li><li>Intelligent product features</li></ul>
             </div>
         </div>
     </div>
@@ -1558,12 +1585,13 @@
         <div class="section-title centered reveal">
             <div class="section-label">Portfolio</div>
             <h2>Recent Work</h2>
-            <p>A selection of projects I've built — from management systems to AI-powered tools.</p>
+            <p>Five featured case studies first. Click any project for the problem, solution, architecture and links.</p>
         </div>
         <div class="portfolio-grid" id="portfolioGrid">
 
             <div class="portfolio-item featured reveal reveal-delay-1" data-project="ktc-ipfms">
-                <div class="featured-badge"><i class="fas fa-star"></i> Solid Build</div>
+                
+                <div class="featured-badge"><i class="fas fa-star"></i> Case Study</div>
                 <div class="portfolio-thumb">
                     <img src="ktc.jpg" alt="KTC-IPFMS">
                     <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
@@ -1575,7 +1603,8 @@
                 </div>
             </div>
 
-            <div class="portfolio-item reveal reveal-delay-2" data-project="elearn">
+            <div class="portfolio-item featured reveal reveal-delay-2" data-project="elearn">
+                <div class="featured-badge"><i class="fas fa-star"></i> Case Study</div>
                 <div class="portfolio-thumb">
                     <img src="elearn.PNG" alt="ScienceTech Academy">
                     <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
@@ -1587,7 +1616,8 @@
                 </div>
             </div>
 
-            <div class="portfolio-item reveal reveal-delay-3" data-project="1">
+            <div class="portfolio-item featured reveal reveal-delay-3" data-project="1">
+                <div class="featured-badge"><i class="fas fa-star"></i> Case Study</div>
                 <div class="portfolio-thumb">
                     <img src="reporting system.PNG" alt="AI-Powered Reporting Tool">
                     <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
@@ -1599,6 +1629,38 @@
                 </div>
             </div>
 
+            <div class="portfolio-item featured reveal reveal-delay-2" data-project="growth">
+                
+                <div class="featured-badge"><i class="fas fa-star"></i> Case Study</div>
+                <div class="portfolio-thumb">
+                    <img src="growth.jpg" alt="Growth Tracker">
+                    <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Business Growth Tracker</h3>
+                    <p>Web app for tracking personal and business growth metrics over time.</p>
+                    <div class="portfolio-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div>
+                </div>
+            </div>
+
+            <div class="portfolio-item featured reveal reveal-delay-3" data-project="rankco">
+                <div class="featured-badge"><i class="fas fa-star"></i> Case Study</div>
+                <div class="portfolio-thumb">
+                    <img src="R2.png" alt="Rankco Game">
+                    <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Rankco Game</h3>
+                    <p>A game developed under Sycoard Games.</p>
+                    <div class="portfolio-tags"><span class="tag">Game</span><span class="tag">Sycoard Games</span></div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="work-more reveal"><h3>More projects</h3></div>
+        <div class="portfolio-grid" id="portfolioGridMore">
             <div class="portfolio-item reveal reveal-delay-1" data-project="cloud">
                 <div class="portfolio-thumb">
                     <img src="cloud.jpg" alt="Full Stack Cloud Storage Application">
@@ -1608,19 +1670,6 @@
                     <h3>Full Stack Cloud Storage Application</h3>
                     <p>Full-stack cloud storage application, mobile-first.</p>
                     <div class="portfolio-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">FastAPI</span></div>
-                </div>
-            </div>
-
-            <div class="portfolio-item featured reveal reveal-delay-2" data-project="growth">
-                <div class="featured-badge"><i class="fas fa-star"></i> Solid Build</div>
-                <div class="portfolio-thumb">
-                    <img src="growth.jpg" alt="Growth Tracker">
-                    <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
-                </div>
-                <div class="portfolio-info">
-                    <h3>Growth Tracker</h3>
-                    <p>Web app for tracking personal and business growth metrics over time.</p>
-                    <div class="portfolio-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div>
                 </div>
             </div>
 
@@ -1708,17 +1757,6 @@
                 </div>
             </div>
 
-            <div class="portfolio-item reveal reveal-delay-3" data-project="rankco">
-                <div class="portfolio-thumb">
-                    <img src="R2.png" alt="Rankco Game">
-                    <div class="portfolio-overlay"><button class="overlay-btn">View Details</button></div>
-                </div>
-                <div class="portfolio-info">
-                    <h3>Rankco Game</h3>
-                    <p>A game developed under Sycoard Games.</p>
-                    <div class="portfolio-tags"><span class="tag">Game</span><span class="tag">Sycoard Games</span></div>
-                </div>
-            </div>
 
         </div>
     </div>
@@ -1732,6 +1770,7 @@
         <div class="modal-body">
             <h3 id="modalTitle"></h3>
             <p class="modal-desc" id="modalDesc"></p>
+            <div class="case-study" id="modalCase"></div>
             <div class="modal-gallery" id="modalGallery" style="display:none;"></div>
             <div class="portfolio-tags" id="modalTags" style="margin-bottom:1.5rem;"></div>
             <div class="modal-links" id="modalLinks"></div>
@@ -1842,6 +1881,7 @@
         <div class="testimonials-grid">
             <div class="testimonial-card reveal reveal-delay-1">
                 <div class="testimonial-quote">"</div>
+                <span class="testimonial-project">Project: Offline Inventory System</span>
                 <p class="testimonial-text">Darius delivered our inventory system ahead of schedule with exceptional quality. His attention to detail and problem-solving skills are remarkable. Sales increased 150% within the first three months.</p>
                 <div class="testimonial-author">
                     <img src="mugisha.jpg" alt="Ndyakurungi Mugisha">
@@ -1853,6 +1893,7 @@
             </div>
             <div class="testimonial-card reveal reveal-delay-2">
                 <div class="testimonial-quote">"</div>
+                <span class="testimonial-project">Project: NUHA Website</span>
                 <p class="testimonial-text">Darius designed our website and delivered quality results with excellent communication throughout the project. Highly professional and reliable.</p>
                 <div class="testimonial-author">
                     <img src="boniface.jpg" alt="Thembo Boniface">
@@ -1864,6 +1905,7 @@
             </div>
             <div class="testimonial-card reveal reveal-delay-3">
                 <div class="testimonial-quote">"</div>
+                <span class="testimonial-project">Project: School Website Redesign</span>
                 <p class="testimonial-text">Darius transformed our outdated website into a modern, high-performing digital asset. His strategic approach to UX design and SEO has significantly increased our online visibility.</p>
                 <div class="testimonial-author">
                     <img src="bwambale.webp" alt="Bwambale Henry">
@@ -1875,6 +1917,7 @@
             </div>
             <div class="testimonial-card reveal reveal-delay-4">
                 <div class="testimonial-quote">"</div>
+                <span class="testimonial-project">Project: BARWODA Website</span>
                 <p class="testimonial-text">Darius designed a professional and modern website for BARWODA. I was fully satisfied with his work — clean, fast, and delivered on time.</p>
                 <div class="testimonial-author">
                     <img src="robert.jpg" alt="Mitse Robert">
@@ -1888,34 +1931,39 @@
     </div>
 </section>
 
-<!-- INSPIRATIONS -->
-<section class="inspirations-section">
+<!-- WHY WORK WITH ME -->
+<section class="why-section" id="why">
     <div class="container">
         <div class="section-title centered reveal">
-            <div class="section-label">Inspirations</div>
-            <h2>Who I Look Up To</h2>
-            <p>Visionaries who shape how I think about technology and impact.</p>
+            <div class="section-label">Why Me</div>
+            <h2>Why Work With Me</h2>
+            <p>What you can expect when we build something together.</p>
         </div>
-        <div class="inspirations-grid">
+        <div class="why-grid">
             <div class="inspiration-card reveal reveal-delay-1">
-                <div class="insp-icon"><i class="fas fa-rocket"></i></div>
-                <h3>Elon Musk</h3>
-                <p>Visionary pushing the boundaries of technology, space, and transportation with relentless ambition.</p>
+                <div class="insp-icon"><i class="fas fa-sitemap"></i></div>
+                <h3>End-to-end product development</h3>
+                <p>From database design to the deployed interface, one engineer owns the whole build.</p>
             </div>
             <div class="inspiration-card reveal reveal-delay-2">
-                <div class="insp-icon"><i class="fab fa-vuejs"></i></div>
-                <h3>Evan You</h3>
-                <p>Creator of Vue.js — proof that one person with great taste can change how millions build for the web.</p>
+                <div class="insp-icon"><i class="fas fa-comments"></i></div>
+                <h3>Clear technical communication</h3>
+                <p>Plain-language updates, so you always know what is built and what is next.</p>
             </div>
             <div class="inspiration-card reveal reveal-delay-3">
-                <div class="insp-icon"><i class="fab fa-google"></i></div>
-                <h3>Sundar Pichai</h3>
-                <p>Leading Google's innovations in AI and cloud while keeping accessibility at the center of everything.</p>
+                <div class="insp-icon"><i class="fas fa-puzzle-piece"></i></div>
+                <h3>Practical problem-solving</h3>
+                <p>Solutions fitted to your constraints, including low-connectivity environments.</p>
             </div>
             <div class="inspiration-card reveal reveal-delay-4">
-                <div class="insp-icon"><i class="fas fa-star"></i></div>
-                <h3>Kamala Harris</h3>
-                <p>A trailblazer in leadership who shows that breaking barriers opens doors for everyone who follows.</p>
+                <div class="insp-icon"><i class="fas fa-check-double"></i></div>
+                <h3>Reliable project delivery</h3>
+                <p>Clients describe projects as delivered on time and communicated well.</p>
+            </div>
+            <div class="inspiration-card reveal reveal-delay-4">
+                <div class="insp-icon"><i class="fas fa-building"></i></div>
+                <h3>Experience with real organizations</h3>
+                <p>Systems and websites built for councils, schools, NGOs and businesses.</p>
             </div>
         </div>
     </div>
@@ -1932,8 +1980,14 @@
         <div class="contact-grid">
             <div class="contact-info reveal">
                 <h3>Get in Touch</h3>
-                <p>Whether you need a full web application, an AI integration, or a simple website — I'm here to help bring your vision to life.</p>
-                <div class="contact-items">
+                <p>Whether you need a full web application, an API, or an AI integration, tell me about your project and I'll reply with next steps.</p>
+                <div class="contact-cta">
+                    <a href="https://wa.me/256769251065?text=Hi%20Darius%2C%20I%27d%20like%20to%20discuss%20a%20project." class="btn btn-whatsapp" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Me</a>
+                    <a href="mailto:dariusmumbere@gmail.com?subject=Project%20enquiry" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
+                    <a href="Darius-Mumbere-CV.pdf" class="btn btn-ghost" download><i class="fas fa-download"></i> Download CV</a>
+                </div>
+                <div class="availability"><span class="dot"></span> Available for new projects — typically replies within 24 hours</div>
+                <div class="contact-items" style="margin-top:2rem;">
                     <div class="contact-item">
                         <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
@@ -2028,6 +2082,41 @@ const projects = {
     'savings':  { title: 'Credit & Savings System', img: 'savings.PNG', desc: 'A custom web app for tracking savings, loans, and repayments for small community groups.', tags: ['HTML','CSS','JavaScript'], live: 'https://dariusmumbere.github.io/systems', code: 'https://github.com/dariusmumbere/systems' },
 };
 
+const caseStudies = {
+    "ktc-ipfms": {
+        "problem": "Town council staff needed one controlled system for budgeting, requisitions and payments, with clear approvals and an audit trail.",
+        "solution": "A role-based Integrated Financial Management System and Programme-Based Budgeting System covering the full requisition-to-payment workflow: multi-stage approvals, cheque payment vouchers, budget tracking by department and quarter, and accountability document uploads.",
+        "architecture": "HTML, CSS and JavaScript frontend talking to a FastAPI backend, with PostgreSQL for financial and workflow data and Backblaze B2 for uploaded documents.",
+        "challenges": "Modelling multi-stage approvals across six distinct staff roles, enforcing role-based access, tracking budgets by department and quarter, and keeping a full audit log.",
+        "results": "Delivered as a live system for Karugutu Town Council, covering the whole requisition-to-payment cycle."
+    },
+    "elearn": {
+        "problem": "An online school needed students and instructors to work together in one platform.",
+        "solution": "A full-stack online school platform with separate student and instructor dashboards, full role management, and AI-assisted features.",
+        "architecture": "React frontend, FastAPI backend, PostgreSQL database, Backblaze B2 for file storage and the Groq API for AI features.",
+        "challenges": "Separating the student and instructor experiences through role management, and integrating AI assistance into the learning flow.",
+        "results": "Live at online-coderise.vercel.app, with source code on GitHub."
+    },
+    "1": {
+        "problem": "Teams collecting reports needed faster insight, without reading every report by hand.",
+        "solution": "A full-stack reporting system with authentication, role-based access and real-time dashboards, using the Groq API to generate insights from report data.",
+        "architecture": "HTML, CSS and JavaScript application with role-based access and the Groq API for AI-generated analysis.",
+        "challenges": "Combining secure access control with live dashboards, and turning raw report data into useful AI-generated insights.",
+        "results": "Live demo and source code available below."
+    },
+    "growth": {
+        "problem": "Individuals and businesses needed a simple way to see whether their key metrics were improving over time.",
+        "solution": "A web app for recording growth metrics and tracking progress over time.",
+        "architecture": "HTML, CSS and JavaScript frontend with a FastAPI and PostgreSQL backend, the same stack as KTC-IPFMS.",
+        "challenges": "Designing a data model for metrics recorded over time, and presenting progress clearly.",
+        "results": "Live demo available below."
+    },
+    "rankco": {
+        "solution": "A browser game developed under Sycoard Games, live and playable now.",
+        "results": "Live and playable in the browser."
+    }
+};
+
 // ─── MODAL ──────────────────────────────────────────
 const modal = document.getElementById('modal');
 const modalImg = document.getElementById('modalImg');
@@ -2037,7 +2126,7 @@ const modalTags = document.getElementById('modalTags');
 const modalLinks = document.getElementById('modalLinks');
 const modalClose = document.getElementById('modalClose');
 
-document.getElementById('portfolioGrid').addEventListener('click', e => {
+document.querySelectorAll('.portfolio-grid').forEach(grid => grid.addEventListener('click', e => {
     const item = e.target.closest('.portfolio-item');
     if (!item) return;
     const id = item.dataset.project;
@@ -2049,6 +2138,16 @@ document.getElementById('portfolioGrid').addEventListener('click', e => {
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
     modalTags.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+    const caseEl = document.getElementById('modalCase');
+    const cs = caseStudies[id];
+    if (cs) {
+        const labels = { problem: 'Problem', solution: 'Solution', architecture: 'Architecture', challenges: 'Challenges', results: 'Results' };
+        caseEl.innerHTML = Object.keys(labels).filter(k => cs[k]).map(k => `<div class="case-row"><h4>${labels[k]}</h4><p>${cs[k]}</p></div>`).join('');
+        caseEl.classList.add('show');
+    } else {
+        caseEl.innerHTML = '';
+        caseEl.classList.remove('show');
+    }
     const gallery = document.getElementById('modalGallery');
     if (p.imgs && p.imgs.length > 1) {
         gallery.innerHTML = p.imgs.map(src => `<img src="${src}" alt="${p.title} screenshot">`).join('');
@@ -2064,7 +2163,7 @@ document.getElementById('portfolioGrid').addEventListener('click', e => {
     `;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
-});
+}));
 
 function closeModal() {
     modal.classList.remove('open');
@@ -2092,20 +2191,6 @@ function closeLightbox() {
 }
 lightbox.addEventListener('click', closeLightbox);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
-
-// ─── TYPING ─────────────────────────────────────────
-const words = ['with precision.', 'with purpose.', 'that lasts.', 'smarter with AI.'];
-let wi = 0, ci = 0, deleting = false;
-const target = document.getElementById('typing-target');
-
-function type() {
-    const w = words[wi];
-    target.textContent = deleting ? w.slice(0, ci--) : w.slice(0, ci++);
-    if (!deleting && ci > w.length) { deleting = true; setTimeout(type, 1500); return; }
-    if (deleting && ci < 0) { deleting = false; wi = (wi + 1) % words.length; ci = 0; setTimeout(type, 400); return; }
-    setTimeout(type, deleting ? 40 : 80);
-}
-setTimeout(type, 1000);
 
 // ─── NAV SCROLL ─────────────────────────────────────
 const header = document.getElementById('header');
@@ -2142,19 +2227,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// ─── SKILL BARS ─────────────────────────────────────
-const skillObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-        if (e.isIntersecting) {
-            e.target.querySelectorAll('.skill-fill').forEach(bar => {
-                bar.style.width = bar.dataset.width;
-            });
-            skillObserver.unobserve(e.target);
-        }
-    });
-}, { threshold: 0.3 });
-document.querySelectorAll('.skills-list').forEach(el => skillObserver.observe(el));
-
 // ─── CONTACT FORM ────────────────────────────────────
 const toast = document.getElementById('toast');
 const toastMsg = document.getElementById('toastMsg');
@@ -2167,17 +2239,12 @@ function showToast(msg) {
 
 document.getElementById('contactForm').addEventListener('submit', e => {
     e.preventDefault();
-    // Form data
-    const btn = e.target.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-    
-    setTimeout(() => {
-        e.target.reset();
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-        showToast('Message sent successfully!');
-    }, 1200);
+    const f = e.target;
+    const name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    const subject = encodeURIComponent('Project enquiry from ' + name);
+    const body = encodeURIComponent(message + '\n\n— ' + name + '\n' + email);
+    window.location.href = 'mailto:dariusmumbere@gmail.com?subject=' + subject + '&body=' + body;
+    showToast('Opening your email app to send the message…');
 });
 
 // ─── YEAR ────────────────────────────────────────────
